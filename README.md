@@ -1,154 +1,192 @@
-<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg"><img src="docs/readme/banner-light.svg" width="100%" alt="Portfolio 2.0. A bilingual single-page portfolio styled as a collectible toy dossier, built with React, Vite and no backend."></picture>
 
-# ⛓️ NUGI // COLLECTIBLE PORTFOLIO SYSTEM
+<p align="center"><a href="#getting-started">Getting started</a> · <a href="https://github.com/nugrahalabib">More of my work</a> · <a href="https://nugrahalabib.com">nugrahalabib.com</a></p>
 
-### `futuristic streetwear collectible toy` × `cyberpunk dossier`
+## Overview
 
-A single‑page, fully bilingual **(EN / ID)** personal portfolio for **Nugraha Labib Mujaddid ("Nugi")** — AI Founder, Agentic Engineer & multidisciplinary entrepreneur. Monospace labels, barcodes, scanlines, status LEDs, technical corner brackets, and a single red accent over a light/dark alternating layout.
+Portfolio 2.0 is the second generation of Nugraha Labib Mujaddid's (Nugi's) personal site. It is one page in English and Indonesian, styled as a collectible toy crossed with a dossier: monospace labels, barcodes, scanlines, a mascot that changes outfit for each role, and one red accent.
 
-<br/>
+Every word on the page lives in one typed file, src/config/portfolio.ts, with an English and an Indonesian value side by side. The sections render themselves from that data, so adding a project or a journey entry means editing data, not markup. There is no backend: contact runs through mailto and the chat orb answers from keywords.
 
-[![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white&style=for-the-badge)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-~6-3178C6?logo=typescript&logoColor=white&style=for-the-badge)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&style=for-the-badge)](https://vite.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white&style=for-the-badge)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?logo=framer&logoColor=white&style=for-the-badge)](https://www.framer.com/motion/)
+**Three generations of nugrahalabib.com.** [1.0, ultimate-web-portfolio](https://github.com/nugrahalabib/ultimate-web-portfolio): Next.js 16 and Directus, retired in September 2026. 2.0, this repository: a static React and Vite single page. [3.0, web-portfolio-3.0](https://github.com/nugrahalabib/web-portfolio-3.0): the live site at [nugrahalabib.com](https://nugrahalabib.com). 3.0 grew out of this code base: the same React 19, Vite 8 and Tailwind 4 foundation and the same mascot, rebuilt with prerendering and a self-hosted CMS.
 
-![Status](https://img.shields.io/badge/STATUS-ONLINE-E53935?style=flat-square)
-![Lang](https://img.shields.io/badge/i18n-EN%20%2F%20ID-050505?style=flat-square)
-![Backend](https://img.shields.io/badge/backend-none%20(static)-555?style=flat-square)
-![Build](https://img.shields.io/badge/build-passing-22c55e?style=flat-square)
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/features-dark.svg"><img src="docs/readme/features-light.svg" width="100%" alt="What Portfolio 2.0 does: Seven-role animated hero, English and Indonesian, Content as data, Identity dossier, Journey and archives, Keyword chat orb, Two-mode contact console, Static and fast to host."></picture>
 
-```
-[ SYS_ID: PORTFOLIO-2026 ]  •  [ LOC: JAKARTA // ID ]  •  [ STATE: ACTIVE_VERIFIED ]
-```
+## Why it exists
 
-</div>
+Portfolio 2.0 is the second generation of Nugraha Labib Mujaddid's personal site: a single bilingual page with a strong visual identity, a collectible toy crossed with a dossier. It drops the CMS and the server of generation 1.0 and keeps every word in one typed file, so the whole site is a static build. Its React, Vite and Tailwind foundation and its mascot became the starting point of generation 3.0.
 
----
+Generation 1.0 needed a running CMS and a server for every page view. For a personal site that changes a few times a month, that was more moving parts than the content needed.
 
-## ⚡ TL;DR
+Generation 2.0 trades the admin for simplicity: content as typed data next to the code, a static build that any host can serve, and a design with a clear point of view instead of a template.
 
-> A portfolio that reads like a **collectible action‑figure dossier**. Every section is a "system module" with its own scanlines, barcode, and live status LEDs. Switch the whole site between **English** and **Indonesian** with one toggle — no reload. There's even a **mock AI co‑pilot orb** in the corner whose eyes track your cursor.
+| Who | What they do with it |
+| --- | --- |
+| **Visitors** | Read the profile, roles, skills, journey and archive in English or Indonesian on one page, and reach out by email. |
+| **Owner** | Changes the content by editing one TypeScript file; the type checker catches missing translations or fields before the build. |
+
+## Tour
+
+### 1. Hero and identity
+
+A typewriter cycles seven roles while a matching mascot video plays, next to the name and the two main actions. The About dossier adds count-up stats, a live Jakarta clock and key signals.
+
+- Seven roles, seven mascot videos
+- Monospace labels, barcodes and status lights as the design language
+
+<img src="docs/readme/screens/01-hero.jpg" width="100%" alt="The hero with the rotating role and the mascot.">
+
+<sub>The hero with the rotating role and the mascot.</sub>
+
+<p><img src="docs/readme/screens/02-about-dossier.jpg" width="49%" alt="The About dossier with count-up stats."> <img src="docs/readme/screens/03-what-i-do.jpg" width="49%" alt="What I do, as dark system cards."></p>
+
+<sub>Left: The About dossier with count-up stats. · Right: What I do, as dark system cards.</sub>
+
+<p><img src="docs/readme/screens/04-skills.jpg" width="100%" alt="Skills with years of practice and a detailed matrix."></p>
+
+<sub>Skills with years of practice and a detailed matrix.</sub>
+
+### 2. Journey and archives
+
+Scroll-snap carousels with category tabs, a progress gauge and detail panels. Journey covers ventures, experience, education, certifications and organisations; the archives cover projects and news.
+
+- Tab counts are derived from the data
+- Drag or use the chevrons to move through cards
+
+<img src="docs/readme/screens/05-journey.jpg" width="100%" alt="Journey, experience tab.">
+
+<sub>Journey, experience tab.</sub>
+
+<p><img src="docs/readme/screens/06-archives.jpg" width="49%" alt="The archives, architecture and design tab."> <img src="docs/readme/screens/07-news-and-milestones.jpg" width="49%" alt="News and milestones."></p>
+
+<sub>Left: The archives, architecture and design tab. · Right: News and milestones.</sub>
+
+### 3. Contact and the chat orb
+
+The contact console has Quick Connect and Compose modes, both built on email with no server. The chat orb answers from keyword rules with rich Markdown, tables and action buttons, and is clear that no model is called.
+
+- Compose builds a mailto message from intent templates
+- Orb eyes follow the cursor
+
+<img src="docs/readme/screens/08-contact.jpg" width="100%" alt="The contact console.">
+
+<sub>The contact console.</sub>
+
+<p><img src="docs/readme/screens/09-chat-orb.jpg" width="100%" alt="The chat orb open over the hero."></p>
+
+<sub>The chat orb open over the hero.</sub>
+
+### 4. Two languages and phones
+
+One toggle switches every string between English and Indonesian without a reload. The layout stacks into one column on phones.
+
+- Every string is a LocalizedString with en and id values
+- No router: one page, anchored sections
+
+<img src="docs/readme/screens/10-indonesian.jpg" width="100%" alt="The hero in Indonesian.">
+
+<sub>The hero in Indonesian.</sub>
+
+<p><img src="docs/readme/screens/11-phone.jpg" width="100%" alt="The hero at phone width."></p>
+
+<sub>The hero at phone width.</sub>
+
+## How it is built
+
+A Vite 8 single-page app in React 19 and TypeScript 6. src/config/portfolio.ts holds all content as typed data with English and Indonesian values side by side; a LanguageContext picks the value for the current language, and each section in src/sections renders from that data.
+
+Tailwind CSS 4 is configured CSS first, with the brand tokens in an @theme block in src/index.css. Framer Motion drives the reveals, carousels and the orb. npm run build runs tsc -b before Vite, so type errors and unused imports fail the build.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.svg"><img src="docs/readme/architecture-light.svg" width="100%" alt="How Portfolio 2.0 is built."></picture>
+
+### Decisions
+
+| Decision | Why |
+| --- | --- |
+| Content as typed data | One file to edit, and the compiler checks that every entry has both languages and every field. |
+| No backend | Contact goes through mailto and the chat orb runs in the browser, so the build can be served from any static host. |
+| Honest mock assistant | Keyword rules give fast, on-brand answers without API keys or cost, and the README says it is a mock. |
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/stack-dark.svg"><img src="docs/readme/stack-light.svg" width="100%" alt="Portfolio 2.0 stack."></picture>
+
+### Highlights
+
+- The build type checks first, and noUnusedLocals is on, so an unused import fails the build before Vite bundles.
+- Tailwind 4 is configured CSS first: brand colours and fonts live in an @theme block, with no tailwind.config file.
+- The chat orb is honest about what it is: keyword rules in the browser, no API calls and no keys.
+- The same code base became the foundation of Portfolio 3.0.
+
+## Getting started
+
+This is generation 2.0 of nugrahalabib.com. The live site is now
+[web-portfolio-3.0](https://github.com/nugrahalabib/web-portfolio-3.0). Generation 2.0 is a static single page with no
+backend, no database and no environment variables, so it runs with Node.js alone.
+
+## Requirements
+
+- Node.js 20.19 or newer (needed by Vite 8; tested with Node 22)
+
+## Run it
 
 ```bash
-git clone https://github.com/nugrahalabib/Web-Portfolio.git
-cd Web-Portfolio
 npm install
-npm run dev        # → http://localhost:5173
+npm run dev        # Vite dev server on http://localhost:5173
 ```
 
----
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Vite dev server with hot reload |
+| `npm run build` | `tsc -b`, then `vite build` into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | ESLint (flat config) |
 
-## ✨ Highlights
+`tsconfig.app.json` turns on `noUnusedLocals` and `noUnusedParameters`, so an unused import fails `npm run build` even
+when `npm run dev` still works. Check the build, not only the dev server.
 
-| | Feature | What makes it fun |
-|---|---|---|
-| 🎭 | **7‑role animated hero** | A chibi mascot video plays forward then *reverses itself* frame‑by‑frame, synced to a typewriter that cycles 7 roles (AI Developer → Businessman → Analyst → …). |
-| 🌐 | **Live EN / ID toggle** | Every string is bilingual; the entire UI re‑renders instantly. No page reload, no router. |
-| 🤖 | **AI Co‑Pilot Orb** | A glossy 3D‑styled orb whose eyes & body track the cursor, blinks randomly, and opens a keyword‑driven chat that answers in rich Markdown (tables, code, action buttons). |
-| 🧬 | **Identity Dossier (About)** | Animated **count‑up** stats, a **live Jakarta (WIB) clock**, interactive "key signal" chips, and hover scanlines — a profile card that feels alive. |
-| 🎞️ | **Carousels with telemetry** | Timeline & Archives use scroll‑snap rows with floating chevrons, a live progress %/ruler gauge, and animated tab pills (`layoutId` shared transitions). |
-| 📬 | **Two‑mode Contact console** | *Quick Connect* (copy/open email) and *Compose* (builds a `mailto:` from intent templates) — pure front‑end, zero backend. |
-| 🎨 | **Anti‑template design** | Editorial cyberpunk aesthetic: barcodes, tech corners, grain/noise, marquee partner ticker, custom cursor. |
+## Change the content
 
-<details>
-<summary><b>🇮🇩 Versi Bahasa Indonesia (klik untuk buka)</b></summary>
+Everything on the page comes from `src/config/portfolio.ts`. Each text is a `LocalizedString` with an `en` and an `id`
+value. Projects are filtered by `mainCategory` and `subCategory`, timeline entries by `category`, and the tab counts are
+computed from the data. Brand colours and fonts live in the `@theme` block of `src/index.css` (Tailwind CSS 4 has no
+`tailwind.config` file here).
 
-<br/>
+## Deploy
 
-Portfolio satu halaman bertema **mainan koleksi streetwear futuristik × dossier cyberpunk** untuk **Nugraha Labib Mujaddid ("Nugi")** — AI Founder, Agentic Engineer & wirausahawan multidisiplin. Sepenuhnya **dwibahasa (EN/ID)** dengan toggle langsung tanpa reload. Tidak ada backend — kontak lewat `mailto:`, dan "AI assistant"-nya adalah responder kata kunci. Jalankan dengan `npm install` lalu `npm run dev` → `http://localhost:5173`.
+Upload the `dist/` folder to any static host. There is no CI or Docker setup in this repository. The mascot videos in
+`public/assets` have spaces and `&` in their file names; some hosts need those URL-encoded.
 
-</details>
+## What was verified
 
----
+On 26 November 2026, on a clean copy of the last commit: `npm ci`, `npm run dev` (all screenshots in this README come
+from it), `npm run build` (passes; Vite warns that the main JavaScript chunk is larger than 500 kB) and `npm run lint`
+(reports 17 errors and 2 warnings, mostly the React hooks rules about setting state inside effects; they do not block
+the build).
 
-## 🧩 Architecture — *edit data, not markup*
+Corrections to the previous README: the structure tree did not list `src/sections/Ventures.tsx` (present but not used
+by `App.tsx`) or `src/App.css`; the status and build badges were static images, not live checks; this generation is no
+longer the live site.
 
-The whole site renders from **one typed config file**. To change the bio, add a project, or add a career entry, you edit data — the sections render themselves.
+## Project structure
 
-```
-src/config/portfolio.ts   ← single source of truth (personal, stats, skills, projects, timeline)
-        │
-        ▼
- LanguageContext (en | id) ──► every component reads value[language]
-        │
-        ▼
- App.tsx ► Navbar ▸ Hero ▸ About ▸ PartnerTicker ▸ WhatIDo ▸ Skills ▸ Timeline ▸ Projects ▸ Contact ▸ Footer ▸ AIChatWidget
-```
-
-- **Content‑driven:** `projects` are filtered by `mainCategory` × `subCategory`; `timeline` by `category` — tab counts derive automatically.
-- **i18n:** every translatable string is a `LocalizedString { en, id }`.
-- **Design tokens:** Tailwind **v4 is CSS‑first** — there is *no* `tailwind.config.js`; brand colors/fonts live in an `@theme { … }` block inside [`src/index.css`](src/index.css).
-
-<details>
-<summary><b>📁 Project structure</b></summary>
-
-```
+```text
 src/
-├── components/        # Reusable primitives
-│   ├── Navbar.tsx          # nav + EN/ID language toggle
-│   ├── Section.tsx         # numbered [NN]//SYSTEM_CORE wrapper + reveal
-│   ├── TechCorner.tsx      # L‑shaped corner brackets
-│   ├── Barcode.tsx         # decorative SVG barcode
-│   ├── PartnerTicker.tsx   # infinite marquee logo reel
-│   ├── Footer.tsx
-│   └── AIChatWidget.tsx    # mock AI co‑pilot orb + mini‑markdown renderer
-├── sections/          # Hero, About, WhatIDo, Skills, Timeline, Projects, Contact
-├── context/
-│   └── LanguageContext.tsx # global en|id state
-├── config/
-│   └── portfolio.ts        # ← all content lives here
-└── index.css               # @theme tokens + keyframes (scan/float/marquee)
+├── config/portfolio.ts      all content, English and Indonesian side by side
+├── context/LanguageContext  current language (en or id)
+├── sections/                Hero, About, WhatIDo, Skills, Timeline, Projects, Contact
+├── components/              Navbar, Footer, Section, TechCorner, Barcode, PartnerTicker, AIChatWidget
+├── index.css                Tailwind @theme tokens and keyframes
+└── App.tsx                  page order and the custom cursor
+public/docs/readme/               mascot image and the hero and role videos
 ```
 
-</details>
+Repository leftovers: `src/sections/*.tsx.bak` backup files, `print_full_keys.py` (a scratch script), and the Vite
+template files in `src/assets`.
+
+## License
+
+All rights reserved. See [LICENSE](LICENSE). The mascot, the videos and the words belong to
+Nugraha Labib Mujaddid; brand names belong to their owners.
 
 ---
 
-## 🛠️ Tech Stack
-
-| Layer | Tech |
-|---|---|
-| **Framework** | React 19 + TypeScript ~6 |
-| **Build** | Vite 8 (`tsc -b && vite build`) |
-| **Styling** | Tailwind CSS v4 (CSS‑first, `@tailwindcss/vite`) |
-| **Motion** | Framer Motion 12 |
-| **Icons** | lucide‑react + hand‑written inline SVGs |
-| **Fonts** | Outfit (sans) · Space Grotesk (mono) |
-
----
-
-## 🚀 Getting Started
-
-```bash
-npm install      # install dependencies
-npm run dev      # Vite dev server with HMR → http://localhost:5173
-npm run build    # type-check (tsc -b) THEN bundle → dist/
-npm run preview  # serve the production build locally
-npm run lint     # eslint (flat config)
-```
-
-> **Note** — `npm run build` runs `tsc -b` first, so a type error fails the build before Vite bundles. `tsconfig.app.json` enables `noUnusedLocals`/`noUnusedParameters`, so an unused import breaks the build even though `npm run dev` tolerates it. **Check the build, not just the dev server.**
-
----
-
-## 🧑‍🚀 About Nugi
-
-> **Nugraha Labib Mujaddid (Nugi)** — AI Founder, Agentic Engineer & Multidisciplinary Entrepreneur based in Jakarta. Founder of **Spead AI** (selected for the *Google for Startups Cloud Program 2025*) and **AgentBuff**. Bridges advanced AI, business‑innovation strategy, and complex corporate/legal frameworks — with a Master of Management in New Ventures Innovation and a background managing mega‑infrastructure contract claims at **PT Waskita Karya (Persero) Tbk**. Tech creator on **TikTok ([@nugrahalabib](https://tiktok.com/@nugrahalabib)) — 140K+ followers, 40M+ views**.
-
-<div align="center">
-
-[![Email](https://img.shields.io/badge/Email-nugrahalabib%40gmail.com-E53935?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nugrahalabib@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-nugrahalabib-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nugrahalabib/)
-[![TikTok](https://img.shields.io/badge/TikTok-@nugrahalabib-050505?style=for-the-badge&logo=tiktok&logoColor=white)](https://tiktok.com/@nugrahalabib)
-
-</div>
-
----
-
-<div align="center">
-
-`MODE: CREATIVE BUILD`  •  `ALL RIGHTS RESERVED © 2026`  •  Built with passion using HTML5 · CSS3 · JS · React · Tailwind
-
-</div>
+<sub>Made by [Nugraha Labib Mujaddid](https://github.com/nugrahalabib) · [nugrahalabib.com](https://nugrahalabib.com) · [nugrahalabib@gmail.com](mailto:nugrahalabib@gmail.com)</sub>
